@@ -8,18 +8,26 @@
 
 /* Begin PBXBuildFile section */
 		0D9C750D26D2BE130082549B /* EmojiArtApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D9C750C26D2BE130082549B /* EmojiArtApp.swift */; };
-		0D9C750F26D2BE130082549B /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D9C750E26D2BE130082549B /* ContentView.swift */; };
+		0D9C750F26D2BE130082549B /* EmojiArtDocumentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D9C750E26D2BE130082549B /* EmojiArtDocumentView.swift */; };
 		0D9C751126D2BE160082549B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0D9C751026D2BE160082549B /* Assets.xcassets */; };
 		0D9C751426D2BE160082549B /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0D9C751326D2BE160082549B /* Preview Assets.xcassets */; };
+		0D9C751C26D2BE760082549B /* EmojiArtDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D9C751B26D2BE760082549B /* EmojiArtDocument.swift */; };
+		0D9C751E26D2C9640082549B /* EmojiArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D9C751D26D2C9640082549B /* EmojiArt.swift */; };
+		0D9C752026D371590082549B /* EmojiArtExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D9C751F26D371590082549B /* EmojiArtExtensions.swift */; };
+		0D9C752226D434BB0082549B /* EmojiArtModelBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D9C752126D434BB0082549B /* EmojiArtModelBackground.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		0D9C750926D2BE130082549B /* EmojiArt.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = EmojiArt.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		0D9C750C26D2BE130082549B /* EmojiArtApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmojiArtApp.swift; sourceTree = "<group>"; };
-		0D9C750E26D2BE130082549B /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		0D9C750E26D2BE130082549B /* EmojiArtDocumentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmojiArtDocumentView.swift; sourceTree = "<group>"; };
 		0D9C751026D2BE160082549B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		0D9C751326D2BE160082549B /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		0D9C751526D2BE160082549B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		0D9C751B26D2BE760082549B /* EmojiArtDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmojiArtDocument.swift; sourceTree = "<group>"; };
+		0D9C751D26D2C9640082549B /* EmojiArt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmojiArt.swift; sourceTree = "<group>"; };
+		0D9C751F26D371590082549B /* EmojiArtExtensions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = EmojiArtExtensions.swift; sourceTree = "<group>"; };
+		0D9C752126D434BB0082549B /* EmojiArtModelBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmojiArtModelBackground.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -53,7 +61,11 @@
 			isa = PBXGroup;
 			children = (
 				0D9C750C26D2BE130082549B /* EmojiArtApp.swift */,
-				0D9C750E26D2BE130082549B /* ContentView.swift */,
+				0D9C750E26D2BE130082549B /* EmojiArtDocumentView.swift */,
+				0D9C751D26D2C9640082549B /* EmojiArt.swift */,
+				0D9C752126D434BB0082549B /* EmojiArtModelBackground.swift */,
+				0D9C751B26D2BE760082549B /* EmojiArtDocument.swift */,
+				0D9C751F26D371590082549B /* EmojiArtExtensions.swift */,
 				0D9C751026D2BE160082549B /* Assets.xcassets */,
 				0D9C751526D2BE160082549B /* Info.plist */,
 				0D9C751226D2BE160082549B /* Preview Content */,
@@ -138,7 +150,11 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				0D9C750F26D2BE130082549B /* ContentView.swift in Sources */,
+				0D9C752226D434BB0082549B /* EmojiArtModelBackground.swift in Sources */,
+				0D9C751E26D2C9640082549B /* EmojiArt.swift in Sources */,
+				0D9C752026D371590082549B /* EmojiArtExtensions.swift in Sources */,
+				0D9C750F26D2BE130082549B /* EmojiArtDocumentView.swift in Sources */,
+				0D9C751C26D2BE760082549B /* EmojiArtDocument.swift in Sources */,
 				0D9C750D26D2BE130082549B /* EmojiArtApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
