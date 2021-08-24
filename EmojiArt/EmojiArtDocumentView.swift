@@ -35,6 +35,10 @@ struct EmojiArtDocumentView: View {
             print("dropped \(url)")
             self.document.setBackgroundURL(url)
         }
+        if found {
+            return true
+        }
+        return false
     }
     
     private let defaultEmojiSize: CGFloat = 40
