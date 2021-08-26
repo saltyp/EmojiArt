@@ -16,6 +16,9 @@ class EmojiArtDocument: ObservableObject {
     
     init() {
         emojiArt = EmojiArt()
+        // testing:
+        emojiArt.addEmoji("🐶", at: (-200,-100), size: 80)
+        emojiArt.addEmoji("🐻", at: (50,100), size: 40)
     }
     
     // synctatic sugar convenience variables
@@ -24,8 +27,13 @@ class EmojiArtDocument: ObservableObject {
     
     // MARK: -Intent(s)
     
-    func addEmoji(_ emoji: String, at location: CGPoint, size: CGFloat) {
-        emojiArt.addEmoji(emoji, at: (Int(location.x), Int(location.y)), size: Int(size))
+    func setBackground(_ background: EmojiArt.Background) {
+        emojiArt.background = background
+        print("background set to \(background).")
+    }
+    
+    func addEmoji(_ emoji: String, at location: (x:Int, y:Int), size: CGFloat) {
+        emojiArt.addEmoji(emoji, at: location, size: Int(size))
     }
     
     // use index matching in order to be able to modify the model (ie can't change an emoji, but can change emojis[i]
@@ -41,9 +49,5 @@ class EmojiArtDocument: ObservableObject {
             emojiArt.emojis[index].size = Int((CGFloat(emojiArt.emojis[index].size)*scale).rounded(.toNearestOrEven))
         }
     }
-    
-    func setBackgroundURL(_ url: URL?) {
-        emojiArt.background = EmojiArt.Background.url(url!)
-    }
-    
+        
 }
