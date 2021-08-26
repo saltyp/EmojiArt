@@ -20,10 +20,11 @@ struct EmojiArtDocumentView: View {
     var documentBody: some View {
         GeometryReader { geometry in
             ZStack {
-                Rectangle().foregroundColor(.yellow)
-                    .edgesIgnoringSafeArea([.horizontal, .bottom])
-//                    .onDrop(of: ["public.image"], isTargeted: nil) { (providers,location) in
-//                        drop(providers:providers, at) }
+                Color.white.overlay(
+                    // call VM to set background image : 
+                    OptionalImage(uiImage: document.backgroundImage)
+                        .position(convertFromEmojiCoordinates((0,0), in: geometry))
+                )
                 ForEach(document.emojis) { emoji in
                     Text(emoji.text)
                         .font(.system(size: fontSize(for:emoji)))

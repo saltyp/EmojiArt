@@ -12,7 +12,13 @@ class EmojiArtDocument: ObservableObject {
     static let palette: String = "🍉⚾️🚚🐶🐻"
     
     // private as this VM will provide int -> CGFloat conversion for the
-    @Published private var emojiArt: EmojiArt
+    @Published private (set) var emojiArt: EmojiArt {
+        didSet {
+            if emojiArt.background != oldValue.background {
+                fetchBackgroundImageDataIfNecessary()
+            }
+        }
+    }
     
     init() {
         emojiArt = EmojiArt()
@@ -24,6 +30,24 @@ class EmojiArtDocument: ObservableObject {
     // synctatic sugar convenience variables
     var emojis: [EmojiArt.Emoji] { emojiArt.emojis }
     var background: EmojiArt.Background { emojiArt.background }
+    
+    @Published var backgroundImage: UIImage?
+    
+    private func fetchBackgroundImageDataIfNecessary() {
+        backgroundImage = nil
+        switch emojiArt.background {
+        case .url(let url):
+            // fetch url
+            let imageData  = try? Data(contentsOf: url)
+            if imageData != nil {
+                backgroundImage = UIImage(data: imageData!)
+            }
+        case .imageData(let data):
+            backgroundImage = UIImage(data: data)
+        case .blank:
+            break
+        }
+    }
     
     // MARK: -Intent(s)
     
@@ -46,7 +70,7 @@ class EmojiArtDocument: ObservableObject {
         
     func scaleEmoji(_ emoji: EmojiArt.Emoji, by scale: CGFloat) {
         if let index = emojiArt.emojis.index(matching: emoji) {
-            emojiArt.emojis[index].size = Int((CGFloat(emojiArt.emojis[index].size)*scale).rounded(.toNearestOrEven))
+            emojiArt.emojis[index].size = Int((CGFloat(emojiArt.emojis[index].size)*scale).rounded(.toNearestOrAwayFromZero))
         }
     }
         
