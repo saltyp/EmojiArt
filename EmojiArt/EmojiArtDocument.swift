@@ -40,10 +40,11 @@ class EmojiArtDocument: ObservableObject {
             // fetch url asynchronously
             DispatchQueue.global(qos: .userInitiated).async {
                 let imageData  = try? Data(contentsOf: url)
-                DispatchQueue.main.async {
-                    if imageData != nil {
-                        // closures are ref type, by putthig self. it points to VM & keeps VM in memory (ie heap) even if closes
-                        self.backgroundImage = UIImage(data: imageData!)
+                DispatchQueue.main.async { [weak self] in
+                    if self?.emojiArt.background == EmojiArt.Background.url(url) {
+                        if imageData != nil {
+                            self?.backgroundImage = UIImage(data: imageData!)
+                        }
                     }
                 }
             }
